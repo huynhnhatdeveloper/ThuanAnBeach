@@ -1,0 +1,55 @@
+/* Nút về đầu trang */
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--primary-dark);color:#fff;font-size:1.4rem;text-decoration:none;border:2px solid var(--accent);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+@supports (animation-timeline:scroll()){
+  .to-top{animation:show-top linear both;animation-timeline:scroll();animation-range:200px 500px}
+}
+@keyframes show-top{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+
+/* Menu thu gọn trên điện thoại (dùng checkbox, không cần JS) */
+#menu-toggle{position:absolute;opacity:0;width:1px;height:1px}
+.menu-btn{display:none;padding:8px 14px;border:2px solid var(--primary);border-radius:8px;color:var(--primary-dark);font-weight:700;cursor:pointer}
+#menu-toggle:focus-visible+.menu-btn{outline:3px solid var(--accent)}
+@media (max-width:700px){
+  .site-header .wrap{flex-direction:row;flex-wrap:wrap;justify-content:space-between}
+  .menu-btn{display:block}
+  .site-header .main-nav{display:none;flex-basis:100%}
+  #menu-toggle:checked~.main-nav{display:block}
+  .site-header .main-nav ul{flex-direction:column;text-align:center}
+}
+
+/* Thư viện ảnh */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.shot{aspect-ratio:4/3;overflow:hidden;border-radius:12px;box-shadow:0 6px 16px rgba(68,85,143,.2)}
+.shot>*{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.shot>div{display:grid;place-content:center;text-align:center;font-size:1.3rem;background:linear-gradient(145deg,var(--primary-tint),var(--accent-tint))}
+.shot:hover>*,.shot:focus>*{transform:scale(1.18)}
+
+/* Trắc nghiệm */
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 14px;padding:12px 16px;min-width:0}
+legend{font-weight:700;color:var(--primary-dark);padding:0 6px}
+.quiz label{display:block;padding:8px 10px;border-radius:8px;cursor:pointer}
+.quiz label:hover{background:var(--primary-tint)}
+.quiz label:has(:checked).right{background:#def3e2}
+.quiz label:has(:checked).right::after{content:" ✔ Chính xác!";font-weight:700;color:#1d6b32}
+.quiz label:has(:checked).wrong{background:#fde3e3}
+.quiz label:has(:checked).wrong::after{content:" ✘ Chưa đúng";font-weight:700;color:#a12626}
+.quiz button,.cmt-form button{padding:10px 24px;border:0;border-radius:999px;background:var(--primary-dark);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+
+/* Bản đồ */
+.map{width:100%;height:360px;border:0;border-radius:12px}
+
+/* Đánh giá và bình luận */
+.summary{font-weight:700;color:var(--primary-dark)}
+.cmt-form>label{display:block;margin-bottom:14px;font-weight:500}
+.cmt-form input[type=text],.cmt-form textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:2.2rem;line-height:1.2;color:#c9cde0;cursor:pointer;padding:0 2px}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:#f2a93b}
+.stars input:focus-visible+label{outline:3px solid var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cmt-list{list-style:none;padding:0}
+.cmt-list li{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;background:#fff;overflow-wrap:anywhere}
+.cmt-list .rate{color:#d68a12;margin-left:8px}
+.cmt-list p{margin:4px 0}
+.cmt-list button{border:0;background:none;color:#a12626;cursor:pointer;padding:0}
